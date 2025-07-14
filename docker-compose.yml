@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    image: photo-validator-api1
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    image: photo-validator-ui1
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./uploads:/app/uploads
+    depends_on:
+      - api
