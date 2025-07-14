@@ -1,0 +1,29 @@
+# Core libraries
+numpy==1.26.4
+pillow==10.2.0
+protobuf==3.20.3                 # ✅ Compatible with dlib, FER, and mediapipe
+
+# Computer Vision
+opencv-python==4.7.0.72
+opencv-contrib-python==4.7.0.72
+# dlib==19.24.2                    # ✅ Needs prebuilt wheel or install separately
+
+# Facial expression recognition
+fer==22.5.1
+facenet-pytorch==2.6.0
+
+# Deep learning & model stack
+torch>=2.2.0,<2.3.0
+torchvision>=0.17.0,<0.18.0
+
+# Image/video processing
+tqdm==4.67.1
+moviepy==2.2.1
+matplotlib==3.10.3
+pandas==2.3.0
+requests==2.32.3
+
+# Streamlit app
+streamlit==1.35.0
+mediapipe==0.10.9               # ✅ Works with protobuf 3.20.3
+packaging==24.0                 # ✅ Required by streamlit 1.35.0+
