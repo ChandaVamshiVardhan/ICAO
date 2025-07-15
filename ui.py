@@ -1,5 +1,5 @@
 import streamlit as st
-from validator_m1 import validate_passport_photo
+# from validator_m1 import validate_passport_photo
 from validator_mtcnn import validate_passport_photo_mtcnn
 from validator_mediapipe import validate_passport_photo_mediapipe
 from PIL import Image
