@@ -12,7 +12,7 @@ st.title("🛂 ICAO Passport Photo Validator")
 st.markdown("Upload a passport-style photo to validate against ICAO standards.")
 
 # Add method selection
-method = st.selectbox("Choose validation method", ["dlib", "mtcnn", "mediapipe"], index=0)
+method = st.selectbox("Choose validation method", [ "mtcnn", "mediapipe"], index=0)
 
 uploaded = st.file_uploader("Upload Passport Photo", type=['jpg', 'jpeg', 'png', 'jp2', 'bmp'])
 
@@ -30,9 +30,9 @@ if uploaded:
     age = st.number_input("Age of person in photo (leave blank for adult)", min_value=0, max_value=120, value=18)
     cache_key = f"{uploaded.name}_{age}_{method}"
     if 'results' not in st.session_state or st.session_state.get('last_key') != cache_key:
-        if method == "dlib":
-            st.session_state['results'] = validate_passport_photo(tmp_path, age=age)
-        elif method == "mtcnn":
+        # if method == "dlib":
+        #     st.session_state['results'] = validate_passport_photo(tmp_path, age=age)
+        if method == "mtcnn":
             from validator_mtcnn import validate_passport_photo_mtcnn
             st.session_state['results'] = validate_passport_photo_mtcnn(tmp_path, age=age)
         elif method == "mediapipe":
