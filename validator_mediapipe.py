@@ -14,7 +14,8 @@ try:
 except ImportError:
     FER_AVAILABLE = False
 
-MODEL_PATH = "C:/Users/Admin/Downloads/icao/icao/Python/face_landmarker.task"
+# MODEL_PATH = "C:/Users/Admin/Downloads/icao/icao/Python/face_landmarker.task"
+MODEL_PATH = "face_landmarker.task"
 
 # Helper to convert normalized landmark to pixel
 def px(landmark, w, h):
