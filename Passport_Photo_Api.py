@@ -18,7 +18,7 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 async def validate_photo(
     file: UploadFile = File(...),
     age: int = Form(None),
-    method: str = Form("dlib")  # Options: dlib, mediapipe, mtcnn
+    method: str = Form("")  # Options: dlib, mediapipe, mtcnn
 ):
     # Save uploaded file
     file_ext = os.path.splitext(file.filename)[1].lower()
@@ -32,10 +32,10 @@ async def validate_photo(
     try:
         if method.lower() == "mediapipe":
             results = validate_passport_photo_mediapipe(file_path)
-        elif method.lower() == "mtcnn":
+        elif method.lower() == "mtcnn":  # default to mtcnn
             results = validate_passport_photo_mtcnn(file_path, age=age)
-        else:  # default to dlib
-            results = validate_passport_photo(file_path, age=age)
+        # else:  # default to dlib
+        #     results = validate_passport_photo(file_path, age=age)
 
         # Ensure JSON serializability
         def convert(o):
