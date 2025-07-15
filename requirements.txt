@@ -1,7 +1,7 @@
 # Core libraries
 numpy==1.26.4
 pillow==10.2.0
-protobuf==3.20.3                 # ✅ Compatible with dlib, FER, and mediapipe
+protobuf==4.25.8                 # ✅ Compatible with dlib, FER, and mediapipe
 
 # Computer Vision
 opencv-python==4.7.0.72
@@ -11,11 +11,11 @@ opencv-contrib-python==4.7.0.72
 # Facial expression recognition
 fer==22.5.1
 facenet-pytorch==2.6.0
-
+mtcnn==1.0.0
 # Deep learning & model stack
 torch>=2.2.0,<2.3.0
 torchvision>=0.17.0,<0.18.0
-
+tensorflow
 # Image/video processing
 tqdm==4.67.1
 moviepy==2.2.1
@@ -23,10 +23,28 @@ matplotlib==3.10.3
 pandas==2.3.0
 requests==2.32.3
 
-# Streamlit app
-streamlit==1.35.0
-mediapipe==0.10.9               # ✅ Works with protobuf 3.20.3
-packaging==24.0                 # ✅ Required by streamlit 1.35.0+
+# Streamlit and Web App
+streamlit==1.45.1                # Your local version is newer than 1.35.0
+mediapipe==0.10.21               # Synced to your local pip
+packaging==24.0
 fastapi==0.116.0
+uvicorn==0.35.0
+python-multipart==0.0.20
+pydantic==2.11.7
 flatbuffers==25.2.10
-mtcnn==1.0.0
+
+
+# Additional dependencies required by Streamlit
+altair==5.5.0
+blinker==1.9.0
+cachetools==5.5.2
+click==8.2.1
+gitpython==3.1.44
+pyarrow==20.0.0
+pydeck==0.9.1
+rich==13.9.4
+tenacity==8.5.0
+toml==0.10.2
+tornado==6.5.1
+typing-extensions==4.14.0
+watchdog==6.0.0
